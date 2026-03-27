@@ -6,11 +6,10 @@
   <title>Button Component — Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     /* ─── Design Tokens ─────────────────────────────────────────── */
     :root {
-      /* Size */
       --button\/size\/md\/height: 48px;
       --button\/size\/md\/border\/radius: 12px;
       --button\/size\/md\/border\/width: 1px;
@@ -25,7 +24,6 @@
       --button\/size\/sm\/padding\/vertical: 8px;
       --button\/size\/sm\/gap: 0px;
 
-      /* Typography */
       --typography\/interaction\/button\/font: 'Roboto', sans-serif;
       --typography\/interaction\/button\/size: 14px;
       --typography\/interaction\/button\/line-height: 14px;
@@ -38,7 +36,6 @@
       --button\/color\/neutral\/primary\/text\/default: white;
       --button\/color\/neutral\/primary\/text\/pressed: white;
       --button\/color\/neutral\/primary\/text\/disabled: #a8a8a8;
-
       --button\/color\/neutral\/secondary\/bg\/default: white;
       --button\/color\/neutral\/secondary\/bg\/pressed: #e1e1e1;
       --button\/color\/neutral\/secondary\/bg\/disabled: #f2f2f2;
@@ -48,7 +45,6 @@
       --button\/color\/neutral\/secondary\/text\/default: #141414;
       --button\/color\/neutral\/secondary\/text\/pressed: #141414;
       --button\/color\/neutral\/secondary\/text\/disabled: #a8a8a8;
-
       --button\/color\/neutral\/ghost\/bg\/pressed: #e1e1e1;
       --button\/color\/neutral\/ghost\/bg\/disabled: #f2f2f2;
       --button\/color\/neutral\/ghost\/border\/disabled: #e1e1e1;
@@ -64,7 +60,6 @@
       --button\/color\/brand\/primary\/text\/default: white;
       --button\/color\/brand\/primary\/text\/pressed: white;
       --button\/color\/brand\/primary\/text\/disabled: #a8a8a8;
-
       --button\/color\/brand\/secondary\/bg\/default: white;
       --button\/color\/brand\/secondary\/bg\/pressed: #e1e1e1;
       --button\/color\/brand\/secondary\/bg\/disabled: #f2f2f2;
@@ -74,7 +69,6 @@
       --button\/color\/brand\/secondary\/text\/default: #141414;
       --button\/color\/brand\/secondary\/text\/pressed: #141414;
       --button\/color\/brand\/secondary\/text\/disabled: #a8a8a8;
-
       --button\/color\/brand\/ghost\/bg\/pressed: #d9ed94;
       --button\/color\/brand\/ghost\/bg\/disabled: #f2f2f2;
       --button\/color\/brand\/ghost\/border\/disabled: #e1e1e1;
@@ -90,7 +84,6 @@
       --button\/color\/accent\/primary\/text\/default: white;
       --button\/color\/accent\/primary\/text\/pressed: white;
       --button\/color\/accent\/primary\/text\/disabled: #a8a8a8;
-
       --button\/color\/accent\/secondary\/bg\/default: white;
       --button\/color\/accent\/secondary\/bg\/pressed: #e1e1e1;
       --button\/color\/accent\/secondary\/bg\/disabled: #f2f2f2;
@@ -100,7 +93,6 @@
       --button\/color\/accent\/secondary\/text\/default: #141414;
       --button\/color\/accent\/secondary\/text\/pressed: #141414;
       --button\/color\/accent\/secondary\/text\/disabled: #a8a8a8;
-
       --button\/color\/accent\/ghost\/bg\/pressed: #ffd9bd;
       --button\/color\/accent\/ghost\/bg\/disabled: #f2f2f2;
       --button\/color\/accent\/ghost\/border\/disabled: #e1e1e1;
@@ -116,7 +108,6 @@
       --button\/color\/danger\/primary\/text\/default: white;
       --button\/color\/danger\/primary\/text\/pressed: white;
       --button\/color\/danger\/primary\/text\/disabled: #a8a8a8;
-
       --button\/color\/danger\/secondary\/bg\/default: white;
       --button\/color\/danger\/secondary\/bg\/pressed: #fbd8d4;
       --button\/color\/danger\/secondary\/bg\/disabled: #f2f2f2;
@@ -126,7 +117,6 @@
       --button\/color\/danger\/secondary\/text\/default: #d4212e;
       --button\/color\/danger\/secondary\/text\/pressed: #721217;
       --button\/color\/danger\/secondary\/text\/disabled: #a8a8a8;
-
       --button\/color\/danger\/ghost\/bg\/pressed: #fbd8d4;
       --button\/color\/danger\/ghost\/bg\/disabled: #f2f2f2;
       --button\/color\/danger\/ghost\/border\/disabled: #e1e1e1;
@@ -142,7 +132,6 @@
       --button\/color\/inverse\/primary\/text\/default: #141414;
       --button\/color\/inverse\/primary\/text\/pressed: #141414;
       --button\/color\/inverse\/primary\/text\/disabled: #a8a8a8;
-
       --button\/color\/inverse\/secondary\/bg\/pressed: rgba(255,255,255,0.5);
       --button\/color\/inverse\/secondary\/bg\/disabled: #f2f2f2;
       --button\/color\/inverse\/secondary\/border\/default: white;
@@ -151,7 +140,6 @@
       --button\/color\/inverse\/secondary\/text\/default: white;
       --button\/color\/inverse\/secondary\/text\/pressed: white;
       --button\/color\/inverse\/secondary\/text\/disabled: #a8a8a8;
-
       --button\/color\/inverse\/ghost\/bg\/pressed: rgba(255,255,255,0.5);
       --button\/color\/inverse\/ghost\/bg\/disabled: #f2f2f2;
       --button\/color\/inverse\/ghost\/border\/disabled: #e1e1e1;
@@ -160,28 +148,169 @@
       --button\/color\/inverse\/ghost\/text\/disabled: #a8a8a8;
     }
 
-    /* ─── Base Reset ─────────────────────────────────────────────── */
+    /* ─── Reset ──────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Roboto', sans-serif;
       background: #f8f8f8;
       color: #141414;
-      padding: 48px 32px;
+      padding: 0;
+      font-size: 15px;
+      line-height: 1.6;
     }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
-    h2 { font-size: 18px; font-weight: 700; margin: 48px 0 20px; letter-spacing: 0.02em; text-transform: uppercase; color: #555; }
-    h3 { font-size: 13px; font-weight: 700; color: #888; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-    p.subtitle { color: #666; font-size: 15px; margin-bottom: 0; }
-    .divider { border: none; border-top: 1px solid #e5e5e5; margin: 0; }
-    .section { margin-bottom: 16px; }
-    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
-    .col { display: flex; flex-direction: column; gap: 12px; }
-    .label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.06em; }
-    .inverse-bg { background: #1a1a1a; padding: 24px; border-radius: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, auto); gap: 12px 20px; align-items: center; }
-    .grid-header { font-size: 11px; color: #aaa; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding-bottom: 4px; }
 
-    /* ─── Button Base ────────────────────────────────────────────── */
+    /* ─── Layout ─────────────────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 220px;
+      height: 100vh;
+      background: #fff;
+      border-right: 1px solid #ebebeb;
+      padding: 32px 20px;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .sidebar-logo {
+      font-size: 13px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 32px;
+    }
+    .sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar a {
+      font-size: 13px;
+      color: #555;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.1s, color 0.1s;
+      font-weight: 400;
+    }
+    .sidebar a:hover { background: #f2f2f2; color: #141414; }
+    .sidebar a.active { background: #141414; color: white; font-weight: 700; }
+    .sidebar .nav-group { font-size: 10px; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: 0.1em; padding: 16px 10px 4px; }
+
+    .main {
+      margin-left: 220px;
+      padding: 56px 56px 100px;
+      max-width: 1100px;
+    }
+
+    /* ─── Typography ─────────────────────────────────────────────── */
+    .page-header { border-bottom: 1px solid #ebebeb; padding-bottom: 32px; margin-bottom: 48px; }
+    .page-header h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
+    .page-header p { color: #666; font-size: 15px; max-width: 600px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eaf6e7;
+      color: #1a7a3e;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    section { margin-bottom: 72px; scroll-margin-top: 32px; }
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ebebeb;
+    }
+    h3 { font-size: 14px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; margin-top: 28px; }
+
+    /* ─── Tables ─────────────────────────────────────────────────── */
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .doc-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #aaa;
+      padding: 10px 16px;
+      border-bottom: 1px solid #ebebeb;
+      background: #fafafa;
+    }
+    .doc-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f2f2f2;
+      vertical-align: top;
+      color: #333;
+    }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table td:first-child { font-family: 'Roboto Mono', monospace; font-size: 13px; color: #1a1a1a; font-weight: 500; }
+    .doc-table .type { font-family: 'Roboto Mono', monospace; font-size: 12px; color: #666; }
+    .doc-table .default { font-family: 'Roboto Mono', monospace; font-size: 12px; color: #ac5d00; }
+    .doc-table .desc { color: #555; line-height: 1.5; }
+
+    /* Token table */
+    .token-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .token-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #aaa;
+      padding: 8px 12px;
+      border-bottom: 1px solid #ebebeb;
+      background: #fafafa;
+    }
+    .token-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f5f5f5;
+      vertical-align: middle;
+    }
+    .token-table tr:last-child td { border-bottom: none; }
+    .token-name { font-family: 'Roboto Mono', monospace; font-size: 12px; color: #555; }
+    .token-value { font-family: 'Roboto Mono', monospace; font-size: 12px; color: #262626; }
+    .token-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.1);
+      vertical-align: middle;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .token-group { font-size: 10px; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: 0.08em; padding: 14px 12px 4px; }
+
+    /* ─── Code block ─────────────────────────────────────────────── */
+    pre {
+      background: #1a1a1a;
+      color: #e8e8e8;
+      border-radius: 12px;
+      padding: 24px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    code {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12.5px;
+      background: #f0f0f0;
+      color: #262626;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
+    .code-comment { color: #6a9955; }
+    .code-string { color: #ce9178; }
+    .code-keyword { color: #569cd6; }
+    .code-tag { color: #4ec9b0; }
+
+    /* ─── Buttons ────────────────────────────────────────────────── */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -194,12 +323,10 @@
       line-height: var(--typography\/interaction\/button\/line-height);
       font-weight: 700;
       white-space: nowrap;
-      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      transition: background 0.12s, color 0.12s, border-color 0.12s, filter 0.12s;
       text-decoration: none;
       min-width: 96px;
     }
-
-    /* ─── Sizes ──────────────────────────────────────────────────── */
     .btn-md {
       height: var(--button\/size\/md\/height);
       padding: var(--button\/size\/md\/padding\/vertical) var(--button\/size\/md\/padding\/horizontal);
@@ -216,602 +343,788 @@
       border-style: solid;
       border-color: transparent;
     }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-    /* ─── Neutral ────────────────────────────────────────────────── */
-    .btn-neutral-primary {
-      background: var(--button\/color\/neutral\/primary\/bg\/default);
-      color: var(--button\/color\/neutral\/primary\/text\/default);
-    }
-    .btn-neutral-primary:hover { filter: brightness(1.15); }
-    .btn-neutral-primary:active,
-    .btn-neutral-primary.pressed {
-      background: var(--button\/color\/neutral\/primary\/bg\/pressed);
-      color: var(--button\/color\/neutral\/primary\/text\/pressed);
-    }
-    .btn-neutral-primary:disabled,
-    .btn-neutral-primary.disabled {
-      background: var(--button\/color\/neutral\/primary\/bg\/disabled);
-      color: var(--button\/color\/neutral\/primary\/text\/disabled);
-      border-color: var(--button\/color\/neutral\/primary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    /* Neutral */
+    .btn-neutral-primary { background: var(--button\/color\/neutral\/primary\/bg\/default); color: var(--button\/color\/neutral\/primary\/text\/default); }
+    .btn-neutral-primary:hover { filter: brightness(1.2); }
+    .btn-neutral-primary:active, .btn-neutral-primary.pressed { background: var(--button\/color\/neutral\/primary\/bg\/pressed); color: var(--button\/color\/neutral\/primary\/text\/pressed); filter: none; }
+    .btn-neutral-primary:disabled, .btn-neutral-primary.disabled { background: var(--button\/color\/neutral\/primary\/bg\/disabled); color: var(--button\/color\/neutral\/primary\/text\/disabled); border-color: var(--button\/color\/neutral\/primary\/border\/disabled); cursor: not-allowed; filter: none; }
 
-    .btn-neutral-secondary {
-      background: var(--button\/color\/neutral\/secondary\/bg\/default);
-      color: var(--button\/color\/neutral\/secondary\/text\/default);
-      border-color: var(--button\/color\/neutral\/secondary\/border\/default);
-    }
+    .btn-neutral-secondary { background: var(--button\/color\/neutral\/secondary\/bg\/default); color: var(--button\/color\/neutral\/secondary\/text\/default); border-color: var(--button\/color\/neutral\/secondary\/border\/default); }
     .btn-neutral-secondary:hover { background: #f5f5f5; }
-    .btn-neutral-secondary:active,
-    .btn-neutral-secondary.pressed {
-      background: var(--button\/color\/neutral\/secondary\/bg\/pressed);
-      color: var(--button\/color\/neutral\/secondary\/text\/pressed);
-      border-color: var(--button\/color\/neutral\/secondary\/border\/pressed);
-    }
-    .btn-neutral-secondary:disabled,
-    .btn-neutral-secondary.disabled {
-      background: var(--button\/color\/neutral\/secondary\/bg\/disabled);
-      color: var(--button\/color\/neutral\/secondary\/text\/disabled);
-      border-color: var(--button\/color\/neutral\/secondary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-neutral-secondary:active, .btn-neutral-secondary.pressed { background: var(--button\/color\/neutral\/secondary\/bg\/pressed); border-color: var(--button\/color\/neutral\/secondary\/border\/pressed); }
+    .btn-neutral-secondary:disabled, .btn-neutral-secondary.disabled { background: var(--button\/color\/neutral\/secondary\/bg\/disabled); color: var(--button\/color\/neutral\/secondary\/text\/disabled); border-color: var(--button\/color\/neutral\/secondary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-neutral-ghost {
-      background: transparent;
-      color: var(--button\/color\/neutral\/ghost\/text\/default);
-      border-color: transparent;
-    }
+    .btn-neutral-ghost { background: transparent; color: var(--button\/color\/neutral\/ghost\/text\/default); border-color: transparent; }
     .btn-neutral-ghost:hover { background: #f0f0f0; }
-    .btn-neutral-ghost:active,
-    .btn-neutral-ghost.pressed {
-      background: var(--button\/color\/neutral\/ghost\/bg\/pressed);
-      color: var(--button\/color\/neutral\/ghost\/text\/pressed);
-    }
-    .btn-neutral-ghost:disabled,
-    .btn-neutral-ghost.disabled {
-      background: var(--button\/color\/neutral\/ghost\/bg\/disabled);
-      color: var(--button\/color\/neutral\/ghost\/text\/disabled);
-      border-color: var(--button\/color\/neutral\/ghost\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-neutral-ghost:active, .btn-neutral-ghost.pressed { background: var(--button\/color\/neutral\/ghost\/bg\/pressed); }
+    .btn-neutral-ghost:disabled, .btn-neutral-ghost.disabled { background: var(--button\/color\/neutral\/ghost\/bg\/disabled); color: var(--button\/color\/neutral\/ghost\/text\/disabled); border-color: var(--button\/color\/neutral\/ghost\/border\/disabled); cursor: not-allowed; }
 
-    /* ─── Brand ──────────────────────────────────────────────────── */
-    .btn-brand-primary {
-      background: var(--button\/color\/brand\/primary\/bg\/default);
-      color: var(--button\/color\/brand\/primary\/text\/default);
-    }
+    /* Brand */
+    .btn-brand-primary { background: var(--button\/color\/brand\/primary\/bg\/default); color: var(--button\/color\/brand\/primary\/text\/default); }
     .btn-brand-primary:hover { filter: brightness(1.1); }
-    .btn-brand-primary:active, .btn-brand-primary.pressed {
-      background: var(--button\/color\/brand\/primary\/bg\/pressed);
-      color: var(--button\/color\/brand\/primary\/text\/pressed);
-    }
-    .btn-brand-primary:disabled, .btn-brand-primary.disabled {
-      background: var(--button\/color\/brand\/primary\/bg\/disabled);
-      color: var(--button\/color\/brand\/primary\/text\/disabled);
-      border-color: var(--button\/color\/brand\/primary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-brand-primary:active, .btn-brand-primary.pressed { background: var(--button\/color\/brand\/primary\/bg\/pressed); filter: none; }
+    .btn-brand-primary:disabled, .btn-brand-primary.disabled { background: var(--button\/color\/brand\/primary\/bg\/disabled); color: var(--button\/color\/brand\/primary\/text\/disabled); border-color: var(--button\/color\/brand\/primary\/border\/disabled); cursor: not-allowed; filter: none; }
 
-    .btn-brand-secondary {
-      background: var(--button\/color\/brand\/secondary\/bg\/default);
-      color: var(--button\/color\/brand\/secondary\/text\/default);
-      border-color: var(--button\/color\/brand\/secondary\/border\/default);
-    }
+    .btn-brand-secondary { background: var(--button\/color\/brand\/secondary\/bg\/default); color: var(--button\/color\/brand\/secondary\/text\/default); border-color: var(--button\/color\/brand\/secondary\/border\/default); }
     .btn-brand-secondary:hover { background: #f5f5f5; }
-    .btn-brand-secondary:active, .btn-brand-secondary.pressed {
-      background: var(--button\/color\/brand\/secondary\/bg\/pressed);
-      color: var(--button\/color\/brand\/secondary\/text\/pressed);
-      border-color: var(--button\/color\/brand\/secondary\/border\/pressed);
-    }
-    .btn-brand-secondary:disabled, .btn-brand-secondary.disabled {
-      background: var(--button\/color\/brand\/secondary\/bg\/disabled);
-      color: var(--button\/color\/brand\/secondary\/text\/disabled);
-      border-color: var(--button\/color\/brand\/secondary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-brand-secondary:active, .btn-brand-secondary.pressed { background: var(--button\/color\/brand\/secondary\/bg\/pressed); border-color: var(--button\/color\/brand\/secondary\/border\/pressed); }
+    .btn-brand-secondary:disabled, .btn-brand-secondary.disabled { background: var(--button\/color\/brand\/secondary\/bg\/disabled); color: var(--button\/color\/brand\/secondary\/text\/disabled); border-color: var(--button\/color\/brand\/secondary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-brand-ghost {
-      background: transparent;
-      color: var(--button\/color\/brand\/ghost\/text\/default);
-      border-color: transparent;
-    }
+    .btn-brand-ghost { background: transparent; color: var(--button\/color\/brand\/ghost\/text\/default); border-color: transparent; }
     .btn-brand-ghost:hover { background: #f0f7ec; }
-    .btn-brand-ghost:active, .btn-brand-ghost.pressed {
-      background: var(--button\/color\/brand\/ghost\/bg\/pressed);
-      color: var(--button\/color\/brand\/ghost\/text\/pressed);
-    }
-    .btn-brand-ghost:disabled, .btn-brand-ghost.disabled {
-      background: var(--button\/color\/brand\/ghost\/bg\/disabled);
-      color: var(--button\/color\/brand\/ghost\/text\/disabled);
-      border-color: var(--button\/color\/brand\/ghost\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-brand-ghost:active, .btn-brand-ghost.pressed { background: var(--button\/color\/brand\/ghost\/bg\/pressed); color: var(--button\/color\/brand\/ghost\/text\/pressed); }
+    .btn-brand-ghost:disabled, .btn-brand-ghost.disabled { background: var(--button\/color\/brand\/ghost\/bg\/disabled); color: var(--button\/color\/brand\/ghost\/text\/disabled); border-color: var(--button\/color\/brand\/ghost\/border\/disabled); cursor: not-allowed; }
 
-    /* ─── Accent ─────────────────────────────────────────────────── */
-    .btn-accent-primary {
-      background: var(--button\/color\/accent\/primary\/bg\/default);
-      color: var(--button\/color\/accent\/primary\/text\/default);
-    }
+    /* Accent */
+    .btn-accent-primary { background: var(--button\/color\/accent\/primary\/bg\/default); color: var(--button\/color\/accent\/primary\/text\/default); }
     .btn-accent-primary:hover { filter: brightness(1.1); }
-    .btn-accent-primary:active, .btn-accent-primary.pressed {
-      background: var(--button\/color\/accent\/primary\/bg\/pressed);
-      color: var(--button\/color\/accent\/primary\/text\/pressed);
-    }
-    .btn-accent-primary:disabled, .btn-accent-primary.disabled {
-      background: var(--button\/color\/accent\/primary\/bg\/disabled);
-      color: var(--button\/color\/accent\/primary\/text\/disabled);
-      border-color: var(--button\/color\/accent\/primary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-accent-primary:active, .btn-accent-primary.pressed { background: var(--button\/color\/accent\/primary\/bg\/pressed); filter: none; }
+    .btn-accent-primary:disabled, .btn-accent-primary.disabled { background: var(--button\/color\/accent\/primary\/bg\/disabled); color: var(--button\/color\/accent\/primary\/text\/disabled); border-color: var(--button\/color\/accent\/primary\/border\/disabled); cursor: not-allowed; filter: none; }
 
-    .btn-accent-secondary {
-      background: var(--button\/color\/accent\/secondary\/bg\/default);
-      color: var(--button\/color\/accent\/secondary\/text\/default);
-      border-color: var(--button\/color\/accent\/secondary\/border\/default);
-    }
+    .btn-accent-secondary { background: var(--button\/color\/accent\/secondary\/bg\/default); color: var(--button\/color\/accent\/secondary\/text\/default); border-color: var(--button\/color\/accent\/secondary\/border\/default); }
     .btn-accent-secondary:hover { background: #f5f5f5; }
-    .btn-accent-secondary:active, .btn-accent-secondary.pressed {
-      background: var(--button\/color\/accent\/secondary\/bg\/pressed);
-      color: var(--button\/color\/accent\/secondary\/text\/pressed);
-      border-color: var(--button\/color\/accent\/secondary\/border\/pressed);
-    }
-    .btn-accent-secondary:disabled, .btn-accent-secondary.disabled {
-      background: var(--button\/color\/accent\/secondary\/bg\/disabled);
-      color: var(--button\/color\/accent\/secondary\/text\/disabled);
-      border-color: var(--button\/color\/accent\/secondary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-accent-secondary:active, .btn-accent-secondary.pressed { background: var(--button\/color\/accent\/secondary\/bg\/pressed); border-color: var(--button\/color\/accent\/secondary\/border\/pressed); }
+    .btn-accent-secondary:disabled, .btn-accent-secondary.disabled { background: var(--button\/color\/accent\/secondary\/bg\/disabled); color: var(--button\/color\/accent\/secondary\/text\/disabled); border-color: var(--button\/color\/accent\/secondary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-accent-ghost {
-      background: transparent;
-      color: var(--button\/color\/accent\/ghost\/text\/default);
-      border-color: transparent;
-    }
+    .btn-accent-ghost { background: transparent; color: var(--button\/color\/accent\/ghost\/text\/default); border-color: transparent; }
     .btn-accent-ghost:hover { background: #fff4eb; }
-    .btn-accent-ghost:active, .btn-accent-ghost.pressed {
-      background: var(--button\/color\/accent\/ghost\/bg\/pressed);
-      color: var(--button\/color\/accent\/ghost\/text\/pressed);
-    }
-    .btn-accent-ghost:disabled, .btn-accent-ghost.disabled {
-      background: var(--button\/color\/accent\/ghost\/bg\/disabled);
-      color: var(--button\/color\/accent\/ghost\/text\/disabled);
-      border-color: var(--button\/color\/accent\/ghost\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-accent-ghost:active, .btn-accent-ghost.pressed { background: var(--button\/color\/accent\/ghost\/bg\/pressed); color: var(--button\/color\/accent\/ghost\/text\/pressed); }
+    .btn-accent-ghost:disabled, .btn-accent-ghost.disabled { background: var(--button\/color\/accent\/ghost\/bg\/disabled); color: var(--button\/color\/accent\/ghost\/text\/disabled); border-color: var(--button\/color\/accent\/ghost\/border\/disabled); cursor: not-allowed; }
 
-    /* ─── Danger ─────────────────────────────────────────────────── */
-    .btn-danger-primary {
-      background: var(--button\/color\/danger\/primary\/bg\/default);
-      color: var(--button\/color\/danger\/primary\/text\/default);
-    }
+    /* Danger */
+    .btn-danger-primary { background: var(--button\/color\/danger\/primary\/bg\/default); color: var(--button\/color\/danger\/primary\/text\/default); }
     .btn-danger-primary:hover { filter: brightness(1.1); }
-    .btn-danger-primary:active, .btn-danger-primary.pressed {
-      background: var(--button\/color\/danger\/primary\/bg\/pressed);
-      color: var(--button\/color\/danger\/primary\/text\/pressed);
-    }
-    .btn-danger-primary:disabled, .btn-danger-primary.disabled {
-      background: var(--button\/color\/danger\/primary\/bg\/disabled);
-      color: var(--button\/color\/danger\/primary\/text\/disabled);
-      border-color: var(--button\/color\/danger\/primary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-danger-primary:active, .btn-danger-primary.pressed { background: var(--button\/color\/danger\/primary\/bg\/pressed); filter: none; }
+    .btn-danger-primary:disabled, .btn-danger-primary.disabled { background: var(--button\/color\/danger\/primary\/bg\/disabled); color: var(--button\/color\/danger\/primary\/text\/disabled); border-color: var(--button\/color\/danger\/primary\/border\/disabled); cursor: not-allowed; filter: none; }
 
-    .btn-danger-secondary {
-      background: var(--button\/color\/danger\/secondary\/bg\/default);
-      color: var(--button\/color\/danger\/secondary\/text\/default);
-      border-color: var(--button\/color\/danger\/secondary\/border\/default);
-    }
+    .btn-danger-secondary { background: var(--button\/color\/danger\/secondary\/bg\/default); color: var(--button\/color\/danger\/secondary\/text\/default); border-color: var(--button\/color\/danger\/secondary\/border\/default); }
     .btn-danger-secondary:hover { background: #fff0ef; }
-    .btn-danger-secondary:active, .btn-danger-secondary.pressed {
-      background: var(--button\/color\/danger\/secondary\/bg\/pressed);
-      color: var(--button\/color\/danger\/secondary\/text\/pressed);
-      border-color: var(--button\/color\/danger\/secondary\/border\/pressed);
-    }
-    .btn-danger-secondary:disabled, .btn-danger-secondary.disabled {
-      background: var(--button\/color\/danger\/secondary\/bg\/disabled);
-      color: var(--button\/color\/danger\/secondary\/text\/disabled);
-      border-color: var(--button\/color\/danger\/secondary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-danger-secondary:active, .btn-danger-secondary.pressed { background: var(--button\/color\/danger\/secondary\/bg\/pressed); color: var(--button\/color\/danger\/secondary\/text\/pressed); border-color: var(--button\/color\/danger\/secondary\/border\/pressed); }
+    .btn-danger-secondary:disabled, .btn-danger-secondary.disabled { background: var(--button\/color\/danger\/secondary\/bg\/disabled); color: var(--button\/color\/danger\/secondary\/text\/disabled); border-color: var(--button\/color\/danger\/secondary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-danger-ghost {
-      background: transparent;
-      color: var(--button\/color\/danger\/ghost\/text\/default);
-      border-color: transparent;
-    }
+    .btn-danger-ghost { background: transparent; color: var(--button\/color\/danger\/ghost\/text\/default); border-color: transparent; }
     .btn-danger-ghost:hover { background: #fff0ef; }
-    .btn-danger-ghost:active, .btn-danger-ghost.pressed {
-      background: var(--button\/color\/danger\/ghost\/bg\/pressed);
-      color: var(--button\/color\/danger\/ghost\/text\/pressed);
-    }
-    .btn-danger-ghost:disabled, .btn-danger-ghost.disabled {
-      background: var(--button\/color\/danger\/ghost\/bg\/disabled);
-      color: var(--button\/color\/danger\/ghost\/text\/disabled);
-      border-color: var(--button\/color\/danger\/ghost\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-danger-ghost:active, .btn-danger-ghost.pressed { background: var(--button\/color\/danger\/ghost\/bg\/pressed); color: var(--button\/color\/danger\/ghost\/text\/pressed); }
+    .btn-danger-ghost:disabled, .btn-danger-ghost.disabled { background: var(--button\/color\/danger\/ghost\/bg\/disabled); color: var(--button\/color\/danger\/ghost\/text\/disabled); border-color: var(--button\/color\/danger\/ghost\/border\/disabled); cursor: not-allowed; }
 
-    /* ─── Inverse ────────────────────────────────────────────────── */
-    .btn-inverse-primary {
-      background: var(--button\/color\/inverse\/primary\/bg\/default);
-      color: var(--button\/color\/inverse\/primary\/text\/default);
-    }
+    /* Inverse */
+    .btn-inverse-primary { background: var(--button\/color\/inverse\/primary\/bg\/default); color: var(--button\/color\/inverse\/primary\/text\/default); }
     .btn-inverse-primary:hover { background: #f0f0f0; }
-    .btn-inverse-primary:active, .btn-inverse-primary.pressed {
-      background: var(--button\/color\/inverse\/primary\/bg\/pressed);
-      color: var(--button\/color\/inverse\/primary\/text\/pressed);
-    }
-    .btn-inverse-primary:disabled, .btn-inverse-primary.disabled {
-      background: var(--button\/color\/inverse\/primary\/bg\/disabled);
-      color: var(--button\/color\/inverse\/primary\/text\/disabled);
-      border-color: var(--button\/color\/inverse\/primary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-inverse-primary:active, .btn-inverse-primary.pressed { background: var(--button\/color\/inverse\/primary\/bg\/pressed); }
+    .btn-inverse-primary:disabled, .btn-inverse-primary.disabled { background: var(--button\/color\/inverse\/primary\/bg\/disabled); color: var(--button\/color\/inverse\/primary\/text\/disabled); border-color: var(--button\/color\/inverse\/primary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-inverse-secondary {
-      background: transparent;
-      color: var(--button\/color\/inverse\/secondary\/text\/default);
-      border-color: var(--button\/color\/inverse\/secondary\/border\/default);
-    }
+    .btn-inverse-secondary { background: transparent; color: var(--button\/color\/inverse\/secondary\/text\/default); border-color: var(--button\/color\/inverse\/secondary\/border\/default); }
     .btn-inverse-secondary:hover { background: rgba(255,255,255,0.1); }
-    .btn-inverse-secondary:active, .btn-inverse-secondary.pressed {
-      background: var(--button\/color\/inverse\/secondary\/bg\/pressed);
-      color: var(--button\/color\/inverse\/secondary\/text\/pressed);
-      border-color: var(--button\/color\/inverse\/secondary\/border\/pressed);
-    }
-    .btn-inverse-secondary:disabled, .btn-inverse-secondary.disabled {
-      background: var(--button\/color\/inverse\/secondary\/bg\/disabled);
-      color: var(--button\/color\/inverse\/secondary\/text\/disabled);
-      border-color: var(--button\/color\/inverse\/secondary\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-inverse-secondary:active, .btn-inverse-secondary.pressed { background: var(--button\/color\/inverse\/secondary\/bg\/pressed); border-color: var(--button\/color\/inverse\/secondary\/border\/pressed); }
+    .btn-inverse-secondary:disabled, .btn-inverse-secondary.disabled { background: var(--button\/color\/inverse\/secondary\/bg\/disabled); color: var(--button\/color\/inverse\/secondary\/text\/disabled); border-color: var(--button\/color\/inverse\/secondary\/border\/disabled); cursor: not-allowed; }
 
-    .btn-inverse-ghost {
-      background: transparent;
-      color: var(--button\/color\/inverse\/ghost\/text\/default);
-      border-color: transparent;
-    }
+    .btn-inverse-ghost { background: transparent; color: var(--button\/color\/inverse\/ghost\/text\/default); border-color: transparent; }
     .btn-inverse-ghost:hover { background: rgba(255,255,255,0.1); }
-    .btn-inverse-ghost:active, .btn-inverse-ghost.pressed {
-      background: var(--button\/color\/inverse\/ghost\/bg\/pressed);
-      color: var(--button\/color\/inverse\/ghost\/text\/pressed);
-    }
-    .btn-inverse-ghost:disabled, .btn-inverse-ghost.disabled {
-      background: var(--button\/color\/inverse\/ghost\/bg\/disabled);
-      color: var(--button\/color\/inverse\/ghost\/text\/disabled);
-      border-color: var(--button\/color\/inverse\/ghost\/border\/disabled);
-      cursor: not-allowed;
-    }
+    .btn-inverse-ghost:active, .btn-inverse-ghost.pressed { background: var(--button\/color\/inverse\/ghost\/bg\/pressed); }
+    .btn-inverse-ghost:disabled, .btn-inverse-ghost.disabled { background: var(--button\/color\/inverse\/ghost\/bg\/disabled); color: var(--button\/color\/inverse\/ghost\/text\/disabled); border-color: var(--button\/color\/inverse\/ghost\/border\/disabled); cursor: not-allowed; }
 
-    /* ─── Icon ───────────────────────────────────────────────────── */
-    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
-
-    /* ─── Page layout ────────────────────────────────────────────── */
-    .page { max-width: 900px; margin: 0 auto; }
-    .header { margin-bottom: 40px; }
-    .appearance-block { margin-bottom: 48px; }
-    .state-table { border-collapse: collapse; width: 100%; }
-    .state-table th, .state-table td {
-      padding: 14px 20px;
+    /* ─── Variant grid ───────────────────────────────────────────── */
+    .state-table { width: 100%; border-collapse: collapse; }
+    .state-table th {
       text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #aaa;
+      padding: 10px 16px;
       border-bottom: 1px solid #ebebeb;
+      background: #fafafa;
     }
-    .state-table th { font-size: 11px; color: #aaa; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .state-table td { padding: 14px 16px; border-bottom: 1px solid #f2f2f2; }
     .state-table tr:last-child td { border-bottom: none; }
-    .state-table .row-label { font-size: 12px; color: #888; font-weight: 600; width: 100px; }
-    .state-table .cell { display: flex; gap: 10px; flex-wrap: wrap; }
-    .chip {
+    .state-table .row-label { font-size: 12px; color: #888; font-weight: 600; width: 90px; }
+    .state-table .cell { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .inverse-bg { background: #1a1a1a; padding: 28px 24px; border-radius: 16px; display: flex; flex-wrap: wrap; gap: 32px; }
+    .inverse-col { display: flex; flex-direction: column; gap: 12px; }
+    .inverse-col-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #555; margin-bottom: 4px; }
+
+    .with-icons-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+
+    /* ─── Notes ──────────────────────────────────────────────────── */
+    .notes-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .notes-list li {
+      padding: 14px 18px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #ebebeb;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+      padding-left: 44px;
+      position: relative;
+    }
+    .notes-list li::before {
+      content: "→";
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      color: #aaa;
+      font-weight: 700;
+    }
+
+    /* ─── Util ───────────────────────────────────────────────────── */
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .tag {
       display: inline-block;
       padding: 2px 8px;
-      border-radius: 100px;
+      border-radius: 6px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       background: #f0f0f0;
       color: #555;
+      font-family: 'Roboto Mono', monospace;
     }
+    .appearance-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .appearance-header h3 { margin: 0; }
+    .appearance-desc { font-size: 13px; color: #888; }
+
+    /* ─── Sticky header ──────────────────────────────────────────── */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      background: rgba(248,248,248,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      padding: 12px 56px;
+      border-bottom: 1px solid #ebebeb;
+      margin-left: 220px;
+      font-size: 13px;
+      color: #888;
+    }
+    .sticky-top strong { color: #262626; }
   </style>
 </head>
 <body>
-<div class="page">
 
-  <!-- Header -->
-  <div class="header">
-    <h1>Button</h1>
-    <p class="subtitle">Cross-App Design System · Interactive component with 5 appearances, 3 hierarchies, 3 states, and 2 sizes.</p>
-  </div>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-logo">Design System</div>
+  <nav>
+    <div class="nav-group">Overview</div>
+    <a href="#overview" class="active">Button</a>
+    <div class="nav-group">API</div>
+    <a href="#props">Props</a>
+    <a href="#variants">Variants</a>
+    <a href="#sizes">Sizes</a>
+    <div class="nav-group">Showcase</div>
+    <a href="#neutral">Neutral</a>
+    <a href="#brand">Brand</a>
+    <a href="#accent">Accent</a>
+    <a href="#danger">Danger</a>
+    <a href="#inverse">Inverse</a>
+    <a href="#icons">With Icons</a>
+    <div class="nav-group">Reference</div>
+    <a href="#tokens">Design Tokens</a>
+    <a href="#usage">Usage</a>
+    <a href="#notes">Notes</a>
+  </nav>
+</aside>
 
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Neutral</h2>
-  <table class="state-table">
-    <thead>
-      <tr>
-        <th>State</th>
-        <th>Primary</th>
-        <th>Secondary</th>
-        <th>Ghost</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="row-label">Default</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-primary">Button</button>
-          <button class="btn btn-sm btn-neutral-primary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-secondary">Button</button>
-          <button class="btn btn-sm btn-neutral-secondary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-ghost">Button</button>
-          <button class="btn btn-sm btn-neutral-ghost">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Pressed</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-primary pressed">Button</button>
-          <button class="btn btn-sm btn-neutral-primary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-secondary pressed">Button</button>
-          <button class="btn btn-sm btn-neutral-secondary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-ghost pressed">Button</button>
-          <button class="btn btn-sm btn-neutral-ghost pressed">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Disabled</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-primary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-neutral-primary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-secondary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-neutral-secondary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-neutral-ghost disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-neutral-ghost disabled" disabled>Button</button>
-        </div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Brand</h2>
-  <table class="state-table">
-    <thead>
-      <tr>
-        <th>State</th>
-        <th>Primary</th>
-        <th>Secondary</th>
-        <th>Ghost</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="row-label">Default</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-primary">Button</button>
-          <button class="btn btn-sm btn-brand-primary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-secondary">Button</button>
-          <button class="btn btn-sm btn-brand-secondary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-ghost">Button</button>
-          <button class="btn btn-sm btn-brand-ghost">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Pressed</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-primary pressed">Button</button>
-          <button class="btn btn-sm btn-brand-primary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-secondary pressed">Button</button>
-          <button class="btn btn-sm btn-brand-secondary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-ghost pressed">Button</button>
-          <button class="btn btn-sm btn-brand-ghost pressed">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Disabled</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-primary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-brand-primary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-secondary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-brand-secondary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-brand-ghost disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-brand-ghost disabled" disabled>Button</button>
-        </div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Accent</h2>
-  <table class="state-table">
-    <thead>
-      <tr>
-        <th>State</th>
-        <th>Primary</th>
-        <th>Secondary</th>
-        <th>Ghost</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="row-label">Default</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-primary">Button</button>
-          <button class="btn btn-sm btn-accent-primary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-secondary">Button</button>
-          <button class="btn btn-sm btn-accent-secondary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-ghost">Button</button>
-          <button class="btn btn-sm btn-accent-ghost">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Pressed</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-primary pressed">Button</button>
-          <button class="btn btn-sm btn-accent-primary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-secondary pressed">Button</button>
-          <button class="btn btn-sm btn-accent-secondary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-ghost pressed">Button</button>
-          <button class="btn btn-sm btn-accent-ghost pressed">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Disabled</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-primary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-accent-primary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-secondary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-accent-secondary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-accent-ghost disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-accent-ghost disabled" disabled>Button</button>
-        </div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Danger</h2>
-  <table class="state-table">
-    <thead>
-      <tr>
-        <th>State</th>
-        <th>Primary</th>
-        <th>Secondary</th>
-        <th>Ghost</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="row-label">Default</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-primary">Button</button>
-          <button class="btn btn-sm btn-danger-primary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-secondary">Button</button>
-          <button class="btn btn-sm btn-danger-secondary">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-ghost">Button</button>
-          <button class="btn btn-sm btn-danger-ghost">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Pressed</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-primary pressed">Button</button>
-          <button class="btn btn-sm btn-danger-primary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-secondary pressed">Button</button>
-          <button class="btn btn-sm btn-danger-secondary pressed">Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-ghost pressed">Button</button>
-          <button class="btn btn-sm btn-danger-ghost pressed">Button</button>
-        </div></td>
-      </tr>
-      <tr>
-        <td class="row-label">Disabled</td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-primary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-danger-primary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-secondary disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-danger-secondary disabled" disabled>Button</button>
-        </div></td>
-        <td><div class="cell">
-          <button class="btn btn-md btn-danger-ghost disabled" disabled>Button</button>
-          <button class="btn btn-sm btn-danger-ghost disabled" disabled>Button</button>
-        </div></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Inverse</h2>
-  <div class="inverse-bg">
-    <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
-      <span class="label" style="color:#666">Primary</span>
-      <button class="btn btn-md btn-inverse-primary">Default</button>
-      <button class="btn btn-md btn-inverse-primary pressed">Pressed</button>
-      <button class="btn btn-md btn-inverse-primary disabled" disabled>Disabled</button>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
-      <span class="label" style="color:#666">Secondary</span>
-      <button class="btn btn-md btn-inverse-secondary">Default</button>
-      <button class="btn btn-md btn-inverse-secondary pressed">Pressed</button>
-      <button class="btn btn-md btn-inverse-secondary disabled" disabled>Disabled</button>
-    </div>
-    <div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start;">
-      <span class="label" style="color:#666">Ghost</span>
-      <button class="btn btn-md btn-inverse-ghost">Default</button>
-      <button class="btn btn-md btn-inverse-ghost pressed">Pressed</button>
-      <button class="btn btn-md btn-inverse-ghost disabled" disabled>Disabled</button>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>With Icons</h2>
-  <div class="row">
-    <button class="btn btn-md btn-neutral-primary">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Left icon
-    </button>
-    <button class="btn btn-md btn-neutral-primary">
-      Right icon
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="btn btn-md btn-brand-primary">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Add item
-    </button>
-    <button class="btn btn-md btn-danger-ghost">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Delete
-    </button>
-    <button class="btn btn-sm btn-accent-primary">
-      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Small
-    </button>
-  </div>
-
-  <!-- ══════════════════════════════════════════════════════════════ -->
-  <h2>Interactive Demo</h2>
-  <p style="color:#888; font-size:14px; margin-bottom:20px;">Hover and click the buttons above — states are CSS-native. The <code>.pressed</code> class simulates the pressed state statically.</p>
-
+<!-- Sticky breadcrumb -->
+<div class="sticky-top">
+  Cross-App Design System &rsaquo; Components &rsaquo; <strong>Button</strong>
 </div>
+
+<!-- Main content -->
+<main class="main">
+
+  <!-- ── Header ── -->
+  <div class="page-header" id="overview">
+    <div class="badge">Stable · v1.0</div>
+    <h1>Button</h1>
+    <p>A multi-variant interactive button with 5 appearances, 3 hierarchies, 3 states, and 2 sizes. All visual values are driven by CSS design tokens, making them fully themeable.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="props">
+    <h2>Props</h2>
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>Prop</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>appearance</td>
+          <td class="type">"Neutral" | "Brand" | "Accent" | "Danger" | "Inverse"</td>
+          <td class="default">"Neutral"</td>
+          <td class="desc">Color theme of the button.</td>
+        </tr>
+        <tr>
+          <td>hierarchy</td>
+          <td class="type">"Primary" | "Secondary" | "Ghost"</td>
+          <td class="default">"Primary"</td>
+          <td class="desc">Visual weight — filled, outlined, or text-only.</td>
+        </tr>
+        <tr>
+          <td>size</td>
+          <td class="type">"md" | "sm"</td>
+          <td class="default">"md"</td>
+          <td class="desc">Height and padding. <code>md</code> = 48 px, <code>sm</code> = 40 px.</td>
+        </tr>
+        <tr>
+          <td>state</td>
+          <td class="type">"Default" | "Pressed" | "Disabled"</td>
+          <td class="default">"Default"</td>
+          <td class="desc">Controlled interaction state (for design/preview). In production use <code>:active</code> and <code>disabled</code> HTML natively.</td>
+        </tr>
+        <tr>
+          <td>primaryButtonText</td>
+          <td class="type">string</td>
+          <td class="default">"Button"</td>
+          <td class="desc">Label rendered when <code>hierarchy="Primary"</code>.</td>
+        </tr>
+        <tr>
+          <td>secondaryButtonText</td>
+          <td class="type">string</td>
+          <td class="default">"Button"</td>
+          <td class="desc">Label rendered when <code>hierarchy="Secondary"</code>.</td>
+        </tr>
+        <tr>
+          <td>ghostButtonText</td>
+          <td class="type">string</td>
+          <td class="default">"Button"</td>
+          <td class="desc">Label rendered when <code>hierarchy="Ghost"</code>.</td>
+        </tr>
+        <tr>
+          <td>showLeftIcon</td>
+          <td class="type">boolean</td>
+          <td class="default">false</td>
+          <td class="desc">Shows the left icon slot. Falls back to a placeholder SVG if no <code>leftIcon</code> is provided.</td>
+        </tr>
+        <tr>
+          <td>showRightIcon</td>
+          <td class="type">boolean</td>
+          <td class="default">false</td>
+          <td class="desc">Shows the right icon slot. Falls back to a placeholder SVG if no <code>rightIcon</code> is provided.</td>
+        </tr>
+        <tr>
+          <td>leftIcon</td>
+          <td class="type">React.ReactNode | null</td>
+          <td class="default">null</td>
+          <td class="desc">Custom node rendered in the left icon slot.</td>
+        </tr>
+        <tr>
+          <td>rightIcon</td>
+          <td class="type">React.ReactNode | null</td>
+          <td class="default">null</td>
+          <td class="desc">Custom node rendered in the right icon slot.</td>
+        </tr>
+        <tr>
+          <td>className</td>
+          <td class="type">string</td>
+          <td class="default">—</td>
+          <td class="desc">Optional override for the root element's className.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="variants">
+    <h2>Variants</h2>
+
+    <h3>Appearance</h3>
+    <table class="doc-table">
+      <thead><tr><th>Value</th><th>Use case</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Neutral</td>
+          <td class="desc">Default / generic actions. Works on any light background.</td>
+          <td><button class="btn btn-md btn-neutral-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Brand</td>
+          <td class="desc">Brand-colored primary actions (green). Use for the main CTA.</td>
+          <td><button class="btn btn-md btn-brand-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Accent</td>
+          <td class="desc">Accent actions (orange). Use for secondary highlights.</td>
+          <td><button class="btn btn-md btn-accent-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Danger</td>
+          <td class="desc">Destructive or critical actions (red). Always confirm before using.</td>
+          <td><button class="btn btn-md btn-danger-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Inverse</td>
+          <td class="desc">Use on dark/colored backgrounds. Text and borders flip to white.</td>
+          <td style="background:#1a1a1a; border-radius:8px; padding:8px 12px;"><button class="btn btn-md btn-inverse-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Hierarchy</h3>
+    <table class="doc-table">
+      <thead><tr><th>Value</th><th>Visual style</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Primary</td>
+          <td class="desc">Filled background. Highest visual weight. One per action group.</td>
+          <td><button class="btn btn-md btn-neutral-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Secondary</td>
+          <td class="desc">Outlined / bordered. Medium weight. White fill with border.</td>
+          <td><button class="btn btn-md btn-neutral-secondary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>Ghost</td>
+          <td class="desc">Text only. Lowest weight. No fill or border at rest.</td>
+          <td><button class="btn btn-md btn-neutral-ghost" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="sizes">
+    <h2>Sizes</h2>
+    <table class="doc-table">
+      <thead><tr><th>Value</th><th>Height</th><th>H. Padding</th><th>Border radius</th><th>Preview</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>md</td>
+          <td class="type">48 px</td>
+          <td class="type">16 px</td>
+          <td class="type">12 px</td>
+          <td><button class="btn btn-md btn-neutral-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+        <tr>
+          <td>sm</td>
+          <td class="type">40 px</td>
+          <td class="type">12 px</td>
+          <td class="type">12 px</td>
+          <td><button class="btn btn-sm btn-neutral-primary" style="min-width:0;pointer-events:none;">Button</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="neutral">
+    <h2>Neutral</h2>
+    <p class="appearance-desc" style="margin-bottom:20px; color:#666; font-size:14px;">Default appearance. Use for generic, non-branded actions. Works on any light surface.</p>
+    <table class="state-table">
+      <thead><tr><th>State</th><th>Primary</th><th>Secondary</th><th>Ghost</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Default</td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-primary">Button</button><button class="btn btn-sm btn-neutral-primary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-secondary">Button</button><button class="btn btn-sm btn-neutral-secondary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-ghost">Button</button><button class="btn btn-sm btn-neutral-ghost">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Pressed</td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-primary pressed">Button</button><button class="btn btn-sm btn-neutral-primary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-secondary pressed">Button</button><button class="btn btn-sm btn-neutral-secondary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-ghost pressed">Button</button><button class="btn btn-sm btn-neutral-ghost pressed">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Disabled</td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-primary disabled" disabled>Button</button><button class="btn btn-sm btn-neutral-primary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-secondary disabled" disabled>Button</button><button class="btn btn-sm btn-neutral-secondary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-neutral-ghost disabled" disabled>Button</button><button class="btn btn-sm btn-neutral-ghost disabled" disabled>Button</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="brand">
+    <h2>Brand</h2>
+    <p class="appearance-desc" style="margin-bottom:20px; color:#666; font-size:14px;">Brand-colored (green). Reserve for the primary CTA — the most important action on the screen.</p>
+    <table class="state-table">
+      <thead><tr><th>State</th><th>Primary</th><th>Secondary</th><th>Ghost</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Default</td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-primary">Button</button><button class="btn btn-sm btn-brand-primary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-secondary">Button</button><button class="btn btn-sm btn-brand-secondary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-ghost">Button</button><button class="btn btn-sm btn-brand-ghost">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Pressed</td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-primary pressed">Button</button><button class="btn btn-sm btn-brand-primary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-secondary pressed">Button</button><button class="btn btn-sm btn-brand-secondary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-ghost pressed">Button</button><button class="btn btn-sm btn-brand-ghost pressed">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Disabled</td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-primary disabled" disabled>Button</button><button class="btn btn-sm btn-brand-primary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-secondary disabled" disabled>Button</button><button class="btn btn-sm btn-brand-secondary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-brand-ghost disabled" disabled>Button</button><button class="btn btn-sm btn-brand-ghost disabled" disabled>Button</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="accent">
+    <h2>Accent</h2>
+    <p class="appearance-desc" style="margin-bottom:20px; color:#666; font-size:14px;">Accent color (orange). Use for secondary highlights or promotional actions.</p>
+    <table class="state-table">
+      <thead><tr><th>State</th><th>Primary</th><th>Secondary</th><th>Ghost</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Default</td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-primary">Button</button><button class="btn btn-sm btn-accent-primary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-secondary">Button</button><button class="btn btn-sm btn-accent-secondary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-ghost">Button</button><button class="btn btn-sm btn-accent-ghost">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Pressed</td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-primary pressed">Button</button><button class="btn btn-sm btn-accent-primary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-secondary pressed">Button</button><button class="btn btn-sm btn-accent-secondary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-ghost pressed">Button</button><button class="btn btn-sm btn-accent-ghost pressed">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Disabled</td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-primary disabled" disabled>Button</button><button class="btn btn-sm btn-accent-primary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-secondary disabled" disabled>Button</button><button class="btn btn-sm btn-accent-secondary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-accent-ghost disabled" disabled>Button</button><button class="btn btn-sm btn-accent-ghost disabled" disabled>Button</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="danger">
+    <h2>Danger</h2>
+    <p class="appearance-desc" style="margin-bottom:20px; color:#666; font-size:14px;">Destructive actions (red). Always pair with a confirmation dialog before the action is final.</p>
+    <table class="state-table">
+      <thead><tr><th>State</th><th>Primary</th><th>Secondary</th><th>Ghost</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="row-label">Default</td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-primary">Button</button><button class="btn btn-sm btn-danger-primary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-secondary">Button</button><button class="btn btn-sm btn-danger-secondary">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-ghost">Button</button><button class="btn btn-sm btn-danger-ghost">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Pressed</td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-primary pressed">Button</button><button class="btn btn-sm btn-danger-primary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-secondary pressed">Button</button><button class="btn btn-sm btn-danger-secondary pressed">Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-ghost pressed">Button</button><button class="btn btn-sm btn-danger-ghost pressed">Button</button></div></td>
+        </tr>
+        <tr>
+          <td class="row-label">Disabled</td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-primary disabled" disabled>Button</button><button class="btn btn-sm btn-danger-primary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-secondary disabled" disabled>Button</button><button class="btn btn-sm btn-danger-secondary disabled" disabled>Button</button></div></td>
+          <td><div class="cell"><button class="btn btn-md btn-danger-ghost disabled" disabled>Button</button><button class="btn btn-sm btn-danger-ghost disabled" disabled>Button</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="inverse">
+    <h2>Inverse</h2>
+    <p class="appearance-desc" style="margin-bottom:20px; color:#666; font-size:14px;">For use on dark or colored backgrounds. Labels and borders are white; Disabled falls back to the same muted style.</p>
+    <div class="inverse-bg">
+      <div class="inverse-col">
+        <div class="inverse-col-label">Primary</div>
+        <button class="btn btn-md btn-inverse-primary">Default</button>
+        <button class="btn btn-md btn-inverse-primary pressed">Pressed</button>
+        <button class="btn btn-md btn-inverse-primary disabled" disabled>Disabled</button>
+      </div>
+      <div class="inverse-col">
+        <div class="inverse-col-label">Secondary</div>
+        <button class="btn btn-md btn-inverse-secondary">Default</button>
+        <button class="btn btn-md btn-inverse-secondary pressed">Pressed</button>
+        <button class="btn btn-md btn-inverse-secondary disabled" disabled>Disabled</button>
+      </div>
+      <div class="inverse-col">
+        <div class="inverse-col-label">Ghost</div>
+        <button class="btn btn-md btn-inverse-ghost">Default</button>
+        <button class="btn btn-md btn-inverse-ghost pressed">Pressed</button>
+        <button class="btn btn-md btn-inverse-ghost disabled" disabled>Disabled</button>
+      </div>
+      <div class="inverse-col">
+        <div class="inverse-col-label">sm size</div>
+        <button class="btn btn-sm btn-inverse-primary">Default</button>
+        <button class="btn btn-sm btn-inverse-secondary">Default</button>
+        <button class="btn btn-sm btn-inverse-ghost">Default</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="icons">
+    <h2>With Icons</h2>
+    <p style="color:#666; font-size:14px; margin-bottom:20px;">Icons are 18–20 px SVGs passed as <code>leftIcon</code> / <code>rightIcon</code> nodes. When <code>showLeftIcon</code> or <code>showRightIcon</code> is true but no icon node is supplied, a placeholder SVG is rendered.</p>
+    <div class="with-icons-row">
+      <button class="btn btn-md btn-neutral-primary">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Left icon
+      </button>
+      <button class="btn btn-md btn-neutral-primary">
+        Right icon
+        <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn btn-md btn-brand-primary">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Add item
+      </button>
+      <button class="btn btn-md btn-danger-ghost">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Delete
+      </button>
+      <button class="btn btn-sm btn-accent-primary">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Small
+      </button>
+      <button class="btn btn-sm btn-neutral-secondary">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"/><path d="M10 8v4M10 13v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Info
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="tokens">
+    <h2>Design Tokens</h2>
+    <p style="color:#666; font-size:14px; margin-bottom:24px;">All visual properties are CSS custom properties. Override them at <code>:root</code> or on any ancestor element to theme the component globally or locally.</p>
+
+    <h3>Sizing &amp; Typography</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td class="token-name">--button/size/md/height</td><td class="token-value">48px</td></tr>
+        <tr><td class="token-name">--button/size/md/padding/horizontal</td><td class="token-value">16px</td></tr>
+        <tr><td class="token-name">--button/size/md/padding/vertical</td><td class="token-value">8px</td></tr>
+        <tr><td class="token-name">--button/size/md/border/radius</td><td class="token-value">12px</td></tr>
+        <tr><td class="token-name">--button/size/md/border/width</td><td class="token-value">1px</td></tr>
+        <tr><td class="token-name">--button/size/md/gap</td><td class="token-value">0px</td></tr>
+        <tr><td class="token-name">--button/size/sm/height</td><td class="token-value">40px</td></tr>
+        <tr><td class="token-name">--button/size/sm/padding/horizontal</td><td class="token-value">12px</td></tr>
+        <tr><td class="token-name">--button/size/sm/padding/vertical</td><td class="token-value">8px</td></tr>
+        <tr><td class="token-name">--button/size/sm/border/radius</td><td class="token-value">12px</td></tr>
+        <tr><td class="token-name">--button/size/sm/border/width</td><td class="token-value">1px</td></tr>
+        <tr><td class="token-name">--button/size/sm/gap</td><td class="token-value">0px</td></tr>
+        <tr><td class="token-name">--typography/interaction/button/font</td><td class="token-value">'Roboto', sans-serif</td></tr>
+        <tr><td class="token-name">--typography/interaction/button/size</td><td class="token-value">14px</td></tr>
+        <tr><td class="token-name">--typography/interaction/button/line-height</td><td class="token-value">14px</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Color tokens — Neutral</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" class="token-group">Primary</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:#262626"></span>#262626</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#090909"></span>#090909</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/bg/disabled</td><td class="token-value"><span class="token-swatch" style="background:#f2f2f2"></span>#f2f2f2</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/border/disabled</td><td class="token-value"><span class="token-swatch" style="background:#e1e1e1"></span>#e1e1e1</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/text/pressed</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/neutral/primary/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+        <tr><td colspan="2" class="token-group">Secondary</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#e1e1e1"></span>#e1e1e1</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/bg/disabled</td><td class="token-value"><span class="token-swatch" style="background:#f2f2f2"></span>#f2f2f2</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/border/default</td><td class="token-value"><span class="token-swatch" style="background:#d1d1d1"></span>#d1d1d1</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/border/pressed</td><td class="token-value"><span class="token-swatch" style="background:#929292"></span>#929292</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/border/disabled</td><td class="token-value"><span class="token-swatch" style="background:#e1e1e1"></span>#e1e1e1</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/text/default</td><td class="token-value"><span class="token-swatch" style="background:#141414"></span>#141414</td></tr>
+        <tr><td class="token-name">--button/color/neutral/secondary/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+        <tr><td colspan="2" class="token-group">Ghost</td></tr>
+        <tr><td class="token-name">--button/color/neutral/ghost/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#e1e1e1"></span>#e1e1e1</td></tr>
+        <tr><td class="token-name">--button/color/neutral/ghost/bg/disabled</td><td class="token-value"><span class="token-swatch" style="background:#f2f2f2"></span>#f2f2f2</td></tr>
+        <tr><td class="token-name">--button/color/neutral/ghost/text/default</td><td class="token-value"><span class="token-swatch" style="background:#141414"></span>#141414</td></tr>
+        <tr><td class="token-name">--button/color/neutral/ghost/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Color tokens — Brand</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" class="token-group">Primary</td></tr>
+        <tr><td class="token-name">--button/color/brand/primary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:#5fa747"></span>#5fa747</td></tr>
+        <tr><td class="token-name">--button/color/brand/primary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#00653b"></span>#00653b</td></tr>
+        <tr><td class="token-name">--button/color/brand/primary/bg/disabled</td><td class="token-value"><span class="token-swatch" style="background:#f2f2f2"></span>#f2f2f2</td></tr>
+        <tr><td class="token-name">--button/color/brand/primary/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/brand/primary/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+        <tr><td colspan="2" class="token-group">Ghost</td></tr>
+        <tr><td class="token-name">--button/color/brand/ghost/text/default</td><td class="token-value"><span class="token-swatch" style="background:#0b7d3e"></span>#0b7d3e</td></tr>
+        <tr><td class="token-name">--button/color/brand/ghost/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#d9ed94"></span>#d9ed94</td></tr>
+        <tr><td class="token-name">--button/color/brand/ghost/text/pressed</td><td class="token-value"><span class="token-swatch" style="background:#0f4929"></span>#0f4929</td></tr>
+        <tr><td class="token-name">--button/color/brand/ghost/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Color tokens — Accent</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" class="token-group">Primary</td></tr>
+        <tr><td class="token-name">--button/color/accent/primary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:#d77600"></span>#d77600</td></tr>
+        <tr><td class="token-name">--button/color/accent/primary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#844600"></span>#844600</td></tr>
+        <tr><td class="token-name">--button/color/accent/primary/bg/disabled</td><td class="token-value"><span class="token-swatch" style="background:#f2f2f2"></span>#f2f2f2</td></tr>
+        <tr><td class="token-name">--button/color/accent/primary/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td colspan="2" class="token-group">Ghost</td></tr>
+        <tr><td class="token-name">--button/color/accent/ghost/text/default</td><td class="token-value"><span class="token-swatch" style="background:#ac5d00"></span>#ac5d00</td></tr>
+        <tr><td class="token-name">--button/color/accent/ghost/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#ffd9bd"></span>#ffd9bd</td></tr>
+        <tr><td class="token-name">--button/color/accent/ghost/text/pressed</td><td class="token-value"><span class="token-swatch" style="background:#5d3000"></span>#5d3000</td></tr>
+        <tr><td class="token-name">--button/color/accent/ghost/text/disabled</td><td class="token-value"><span class="token-swatch" style="background:#a8a8a8"></span>#a8a8a8</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Color tokens — Danger</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" class="token-group">Primary</td></tr>
+        <tr><td class="token-name">--button/color/danger/primary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:#f64e4f"></span>#f64e4f</td></tr>
+        <tr><td class="token-name">--button/color/danger/primary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#a01e24"></span>#a01e24</td></tr>
+        <tr><td class="token-name">--button/color/danger/primary/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td colspan="2" class="token-group">Secondary</td></tr>
+        <tr><td class="token-name">--button/color/danger/secondary/text/default</td><td class="token-value"><span class="token-swatch" style="background:#d4212e"></span>#d4212e</td></tr>
+        <tr><td class="token-name">--button/color/danger/secondary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#fbd8d4"></span>#fbd8d4</td></tr>
+        <tr><td class="token-name">--button/color/danger/secondary/border/pressed</td><td class="token-value"><span class="token-swatch" style="background:#721217"></span>#721217</td></tr>
+        <tr><td colspan="2" class="token-group">Ghost</td></tr>
+        <tr><td class="token-name">--button/color/danger/ghost/text/default</td><td class="token-value"><span class="token-swatch" style="background:#d4212e"></span>#d4212e</td></tr>
+        <tr><td class="token-name">--button/color/danger/ghost/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#fbd8d4"></span>#fbd8d4</td></tr>
+        <tr><td class="token-name">--button/color/danger/ghost/text/pressed</td><td class="token-value"><span class="token-swatch" style="background:#721217"></span>#721217</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Color tokens — Inverse</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" class="token-group">Primary</td></tr>
+        <tr><td class="token-name">--button/color/inverse/primary/bg/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/inverse/primary/bg/pressed</td><td class="token-value"><span class="token-swatch" style="background:#e1e1e1"></span>#e1e1e1</td></tr>
+        <tr><td class="token-name">--button/color/inverse/primary/text/default</td><td class="token-value"><span class="token-swatch" style="background:#141414"></span>#141414</td></tr>
+        <tr><td colspan="2" class="token-group">Secondary &amp; Ghost</td></tr>
+        <tr><td class="token-name">--button/color/inverse/secondary/border/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/inverse/secondary/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/inverse/ghost/text/default</td><td class="token-value"><span class="token-swatch" style="background:white"></span>white</td></tr>
+        <tr><td class="token-name">--button/color/inverse/secondary/bg/pressed</td><td class="token-value">rgba(255,255,255,0.5)</td></tr>
+        <tr><td class="token-name">--button/color/inverse/ghost/bg/pressed</td><td class="token-value">rgba(255,255,255,0.5)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="usage">
+    <h2>Usage</h2>
+
+    <h3>Basic</h3>
+    <pre><code><span class="code-comment">// Default: Neutral / Primary / md / Default</span>
+&lt;<span class="code-tag">Button</span> <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Save"</span> /&gt;</code></pre>
+
+    <h3>Brand primary CTA</h3>
+    <pre><code>&lt;<span class="code-tag">Button</span>
+  <span class="code-keyword">appearance</span>=<span class="code-string">"Brand"</span>
+  <span class="code-keyword">hierarchy</span>=<span class="code-string">"Primary"</span>
+  <span class="code-keyword">size</span>=<span class="code-string">"md"</span>
+  <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Get started"</span>
+/&gt;</code></pre>
+
+    <h3>Danger with confirmation</h3>
+    <pre><code>&lt;<span class="code-tag">Button</span>
+  <span class="code-keyword">appearance</span>=<span class="code-string">"Danger"</span>
+  <span class="code-keyword">hierarchy</span>=<span class="code-string">"Primary"</span>
+  <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Delete account"</span>
+  <span class="code-keyword">onClick</span>={openConfirmDialog}
+/&gt;</code></pre>
+
+    <h3>With icons</h3>
+    <pre><code>&lt;<span class="code-tag">Button</span>
+  <span class="code-keyword">appearance</span>=<span class="code-string">"Brand"</span>
+  <span class="code-keyword">showLeftIcon</span>
+  <span class="code-keyword">leftIcon</span>={&lt;<span class="code-tag">PlusIcon</span> /&gt;}
+  <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Add item"</span>
+/&gt;
+
+&lt;<span class="code-tag">Button</span>
+  <span class="code-keyword">showRightIcon</span>
+  <span class="code-keyword">rightIcon</span>={&lt;<span class="code-tag">ArrowRightIcon</span> /&gt;}
+  <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Continue"</span>
+/&gt;</code></pre>
+
+    <h3>Disabled state</h3>
+    <pre><code>&lt;<span class="code-tag">Button</span>
+  <span class="code-keyword">state</span>=<span class="code-string">"Disabled"</span>
+  <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Unavailable"</span>
+/&gt;
+
+<span class="code-comment">// In production, also add the HTML disabled attribute:</span>
+&lt;<span class="code-tag">button</span> <span class="code-keyword">disabled</span>&gt;...&lt;/<span class="code-tag">button</span>&gt;</code></pre>
+
+    <h3>On a dark background (Inverse)</h3>
+    <pre><code>&lt;<span class="code-tag">div</span> <span class="code-keyword">style</span>={{ background: <span class="code-string">"#1a1a1a"</span> }}&gt;
+  &lt;<span class="code-tag">Button</span>
+    <span class="code-keyword">appearance</span>=<span class="code-string">"Inverse"</span>
+    <span class="code-keyword">hierarchy</span>=<span class="code-string">"Primary"</span>
+    <span class="code-keyword">primaryButtonText</span>=<span class="code-string">"Start"</span>
+  /&gt;
+  &lt;<span class="code-tag">Button</span>
+    <span class="code-keyword">appearance</span>=<span class="code-string">"Inverse"</span>
+    <span class="code-keyword">hierarchy</span>=<span class="code-string">"Ghost"</span>
+    <span class="code-keyword">ghostButtonText</span>=<span class="code-string">"Cancel"</span>
+  /&gt;
+&lt;/<span class="code-tag">div</span>&gt;</code></pre>
+
+    <h3>Theming via tokens</h3>
+    <pre><code><span class="code-comment">/* Override tokens at root or any ancestor */</span>
+:root {
+  --button/size/md/border/radius: 4px; <span class="code-comment">/* square corners */</span>
+  --button/color/brand/primary/bg/default: #0057ff; <span class="code-comment">/* custom brand color */</span>
+}</code></pre>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="notes">
+    <h2>Notes</h2>
+    <ul class="notes-list">
+      <li>Each hierarchy (<code>Primary</code>, <code>Secondary</code>, <code>Ghost</code>) has its own label prop (<code>primaryButtonText</code>, <code>secondaryButtonText</code>, <code>ghostButtonText</code>) so labels can be set independently per variant in Figma.</li>
+      <li>If <code>showLeftIcon</code> or <code>showRightIcon</code> is <code>true</code> but the corresponding icon node is <code>null</code>, a placeholder SVG from the design system asset server is rendered instead.</li>
+      <li>The <code>state</code> prop is intended for design previews. In production code, rely on native browser states: <code>:active</code> for pressed and the <code>disabled</code> HTML attribute for disabled — both are handled by the CSS already.</li>
+      <li>Danger buttons should always be accompanied by a confirmation step (modal or inline prompt) before the destructive action is executed.</li>
+      <li>The Inverse appearance is designed for dark backgrounds only. Do not use it on light surfaces — the white labels will be invisible.</li>
+      <li>Typography uses <strong>Roboto Bold</strong> at 14 px with <code>font-variation-settings: 'wdth' 100</code>. Ensure the font is loaded in your app.</li>
+      <li>All color, spacing, and typography values are CSS custom properties — the component is fully themeable without touching component code.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.sidebar a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
 </body>
 </html>
